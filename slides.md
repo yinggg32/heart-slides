@@ -1,5 +1,5 @@
 ---
-title: 隱私保護心臟病風險預測系統
+title: 全同態加密心臟病風險預測系統
 aspectRatio: 16/9
 canvasWidth: 1024
 colorSchema: light
@@ -9,26 +9,37 @@ fonts:
   sans: Noto Sans TC
   serif: Noto Serif TC
   mono: JetBrains Mono
-  weights: '400,700'
+  weights: '400,500,700'
 class: cover
 ---
 
 <div :class="{ play: $slidev.nav.currentPage === 1 && !$slidev.nav.isPrintMode }" class="cover-wrap">
-<svg class="ecg" viewBox="0 0 1024 150" preserveAspectRatio="none">
-  <polyline class="trace" points="0,95 120,95 140,95 152,80 164,95 186,95 196,108 210,18 226,128 238,95 268,95 290,78 312,95 372,95 384,82 396,95 416,95 426,106 440,30 456,120 468,95 500,95 520,82 540,95 560,95" />
-</svg>
-<div class="cipherline"><span>ZmhlLmNra3MuY3QAgK8xR4q+B/A2zLm9pQWJz7Hc0aT1mN0e3dA6Fq==</span></div>
-
-<div class="cover-body">
-  <h1>隱私保護心臟病風險預測系統</h1>
-  <p class="sub">結合全同態加密、HMAC 完整性驗證與密文域可逆資訊隱藏</p>
-  <p class="who">沈奕昕、葉采瑩、戴婕伊<br/>指導教授　李哲瑋 副教授</p>
-  <p class="badge">論文已發表於 TAAI 2026</p>
+<div class="cv-top">
+  <div class="cv-meta"><span>國立高雄師範大學　軟體工程與管理學系　專題發表</span><span class="cv-taai"><svg viewBox="0 0 32 32"><path d="M16 28s-11-6.6-11-15a6 6 0 0 1 11-3.3A6 6 0 0 1 27 13c0 8.4-11 15-11 15z"/></svg>論文已發表於 TAAI 2026</span></div>
+  <h1>全同態加密心臟病風險預測系統</h1>
+  <p class="sub">資料不打開，雲端也能算出心臟病風險</p>
+  <p class="who">沈奕昕、葉采瑩、戴婕伊　｜　指導教授　李哲瑋 副教授</p>
+</div>
+<div class="cv-band">
+  <div class="cv-plain">
+    <span class="cv-lbl">醫院端看得到</span>
+    <svg class="ecg" viewBox="0 0 500 90" preserveAspectRatio="none"><polyline class="trace" points="0,60 70,60 82,60 90,50 98,60 112,60 118,68 128,8 138,78 146,60 166,60 180,48 194,60 236,60 244,52 252,60 266,60 272,68 282,14 292,74 300,60 322,60 336,50 350,60 500,60" /></svg>
+    <div class="cv-vals"><div><small>年齡</small><b>63</b></div><div><small>收縮壓</small><b>145</b></div><div><small>血糖</small><b>92</b></div><div><small>總膽固醇</small><b>233</b></div></div>
+  </div>
+  <div class="cv-cipher">
+    <span class="cv-lbl">雲端只收到</span>
+    <div class="cline"><span>qAzBkArA7Am3VqLm9pQWJz7Hc0aT1mN0e3dA6F</span></div>
+    <div class="cline"><span>ZmhlLmNra3MuY3QAgK8xR4q+B/A2zLm9pQWJz7</span></div>
+    <div class="cline"><span>Hc0aT1mN0e3dA6Fq8Lw2sXp4K9vRtYb0QmZB/A</span></div>
+    <div class="cline"><span>R4q+B/A2zLm9pQWkArA7Am3VqLm9pQWJz7HcmN</span></div>
+  </div>
+  <div class="cv-seam"></div>
+  <div class="cv-lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
 </div>
 </div>
 
 <!--
-各位老師好，我們的專題是「隱私保護心臟病風險預測系統」。
+各位老師好，我們的專題是「全同態加密心臟病風險預測系統」：資料不打開，雲端也能算出心臟病風險。
 -->
 
 ---
