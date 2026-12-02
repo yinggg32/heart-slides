@@ -416,3 +416,13 @@
 .scope-lbl { align-self: center; font-weight: 700; color: var(--cipher); font-size: 1.05rem; padding-right: .3rem; }
 .scope div { background: var(--cipher-pale); border-radius: 6px; padding: .65rem .85rem; font-size: 1rem; color: var(--ink-2); line-height: 1.45; }
 .scope div b { display: block; color: var(--cipher); font-size: 1.05rem; margin-bottom: .15rem; }
+
+/* Q&A slide */
+.qa { background: var(--ink) !important; padding: 0 !important; }
+.qa .pageno { display: none; }
+.qa-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 3.4rem; }
+.qa-ecg { position: absolute; left: 0; right: 0; top: 60px; width: 100%; height: 90px; }
+.qa-ecg polyline { fill: none; stroke: #7CC4CB; stroke-width: 2; opacity: .55; }
+.qa-wrap h1 { font-family: var(--serif); color: #fff !important; font-size: 5rem !important; margin: 0 0 1rem !important; letter-spacing: .04em; }
+.qa-title { color: #fff; font-size: 1.5rem; margin: 0 0 .6rem; }
+.qa-who { color: #BAC7D5; font-size: 1.1rem; margin: 0; }
