@@ -338,7 +338,7 @@ class: closing
     <div><b>被改得出來</b><em>2,000 / 2,000</em><span>單字元竄改全部攔下</span></div>
     <div><b>查得到是誰</b><em>100%</em><span>稽核紀錄藏在密文裡，取出完全還原，換檔案也帶得走</span></div>
   </div>
-  <p>預測能力與 Framingham 臨床公式相當（0.740 對 0.731）；論文已發表於 TAAI 2026</p>
+  <p>預測能力與臨床公式相當；論文已發表於 TAAI 2026</p>
   <p class="thanks">謝謝聆聽</p>
 </div>
 </div>
