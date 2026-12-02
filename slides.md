@@ -15,7 +15,7 @@ class: cover
 
 <div :class="{ play: $slidev.nav.currentPage === 1 && !$slidev.nav.isPrintMode }" class="cover-wrap">
 <div class="cv-top">
-  <div class="cv-meta"><span>國立高雄師範大學　軟體工程與管理學系　專題發表</span><span class="cv-taai"><svg viewBox="0 0 32 32"><path d="M16 28s-11-6.6-11-15a6 6 0 0 1 11-3.3A6 6 0 0 1 27 13c0 8.4-11 15-11 15z"/></svg>論文已發表於 TAAI 2026（Poster）</span></div>
+  <div class="cv-meta"><span>國立高雄師範大學　軟體工程與管理學系　專題發表</span></div>
   <h1>全同態加密心臟病風險預測系統</h1>
   <p class="sub">資料不打開，雲端也能算出心臟病風險</p>
   <p class="who">沈奕昕、葉采瑩、戴婕伊　｜　指導教授　李哲瑋 副教授</p>
@@ -338,13 +338,13 @@ class: closing
     <div><b>被改得出來</b><em>2,000 / 2,000</em><span>單字元竄改全部攔下</span></div>
     <div><b>查得到是誰</b><em>100%</em><span>稽核紀錄藏在密文裡，取出完全還原，換檔案也帶得走</span></div>
   </div>
-  <p>預測能力與臨床公式相當；論文已發表於 TAAI 2026</p>
+  <p>預測能力與臨床公式相當</p>
   <p class="thanks">謝謝聆聽</p>
 </div>
 </div>
 
 <!--
-總結我們的三個貢獻：第一，雲端看不到，加密前後 AUC 幾乎不變；第二，被改得出來，2,000 次竄改全部攔下；第三，查得到是誰，稽核紀錄藏在密文裡，取出完全還原。預測能力也和臨床公式相當。這篇論文也已經發表在 TAAI 2026。謝謝大家。
+總結我們的三個貢獻：第一，雲端看不到，加密前後 AUC 幾乎不變；第二，被改得出來，2,000 次竄改全部攔下；第三，查得到是誰，稽核紀錄藏在密文裡，取出完全還原。預測能力也和臨床公式相當。謝謝大家。
 -->
 
 ---
