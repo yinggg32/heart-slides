@@ -15,7 +15,7 @@ class: cover
 
 <div :class="{ play: $slidev.nav.currentPage === 1 && !$slidev.nav.isPrintMode }" class="cover-wrap">
 <div class="cv-top">
-  <div class="cv-meta"><span>國立高雄師範大學　軟體工程與管理學系　專題發表</span><span class="cv-taai"><svg viewBox="0 0 32 32"><path d="M16 28s-11-6.6-11-15a6 6 0 0 1 11-3.3A6 6 0 0 1 27 13c0 8.4-11 15-11 15z"/></svg>論文已發表於 TAAI 2026</span></div>
+  <div class="cv-meta"><span>國立高雄師範大學　軟體工程與管理學系　專題發表</span><span class="cv-taai"><svg viewBox="0 0 32 32"><path d="M16 28s-11-6.6-11-15a6 6 0 0 1 11-3.3A6 6 0 0 1 27 13c0 8.4-11 15-11 15z"/></svg>論文已發表於 TAAI 2026（Poster）</span></div>
   <h1>全同態加密心臟病風險預測系統</h1>
   <p class="sub">資料不打開，雲端也能算出心臟病風險</p>
   <p class="who">沈奕昕、葉采瑩、戴婕伊　｜　指導教授　李哲瑋 副教授</p>
@@ -52,7 +52,7 @@ class: cover
     <div class="rec-row"><span>年齡</span><b>63</b></div>
     <div class="rec-row"><span>收縮壓</span><b>145</b></div>
     <div class="rec-row"><span>血糖</span><b>92</b></div>
-    <div class="rec-row"><span>每日吸菸</span><b>15 根</b></div>
+    <div class="rec-row"><span>總膽固醇</span><b>233</b></div>
   </div>
   <div class="wire"><span>上傳</span><i class="packet"></i></div>
   <div class="cloud">雲端伺服器</div>
@@ -113,7 +113,7 @@ class: cover
     <div class="node enc">密文計算<br/><small>羅吉斯迴歸 + 三階 sigmoid 近似</small></div>
     <div class="node enc dim">只有公開金鑰<br/><small>打不開資料</small></div>
   </div>
-  <div class="zone hosp"><span class="zone-name">醫院端</span>
+  <div class="zone hosp" :class="{ wait: $clicks < 3 && !$slidev.nav.isPrintMode }"><span class="zone-name">醫院端</span>
     <div v-click="3" class="node lock">私鑰解密</div>
     <div v-click="4" class="node plain">分成四級<br/><small>附健康建議與主要影響因子</small></div>
   </div>
@@ -124,7 +124,7 @@ class: cover
   <div><span>中低</span><b>15.0%</b></div>
   <div><span>中高</span><b>27.8%</b></div>
   <div><span>高</span><b>38.2%</b></div>
-  <p>各級在 Framingham 資料中十年內的實際發病率</p>
+  <p>各級在 Framingham 資料中十年內的冠心病（CHD）實際發病率；為相對分級，不等於臨床指引的風險分類</p>
 </div>
 
 <!--
@@ -147,10 +147,12 @@ class: cover
     <div class="rec-row"><span>血糖</span><b>92</b></div>
     <div class="rec-row"><span>收縮壓／舒張壓</span><b>145／90</b></div>
     <div class="rec-row"><span>總膽固醇</span><b>233</b></div>
+    <div class="rec-row extra"><span>HDL／LDL</span><b>42／155</b></div>
+    <p class="p-note">HDL、LDL 只用於健康建議，不進模型</p>
   </div>
   <div class="rcard">
     <div class="r-row">
-      <span class="r-lbl">風險機率</span>
+      <span class="r-lbl">十年冠心病風險</span>
       <div class="r-main"><b class="big"><CountUp :to="41.73" :decimals="2" suffix="%" :play="$slidev.nav.currentPage === 5" /></b><span class="tag-high" :class="{ on: $clicks >= 1 }">高風險</span></div>
     </div>
     <div v-click="1" class="r-row">
@@ -175,18 +177,19 @@ class: cover
         <div><span>年齡</span><i :style="{ width: $clicks >= 3 ? '100%' : '0%' }"></i><b>+0.88</b></div>
         <div><span>性別</span><i :style="{ width: $clicks >= 3 ? '38.6%' : '0%' }"></i><b>+0.34</b></div>
         <div><span>收縮壓</span><i :style="{ width: $clicks >= 3 ? '25%' : '0%' }"></i><b>+0.22</b></div>
+        <p class="bars-note">數字為各因子對風險分數的貢獻</p>
       </div>
     </div>
     <div v-click="4" class="r-row">
       <span class="r-lbl">健康建議</span>
-      <p class="r-txt">建議就醫做心臟評估，並列出健檢異常（高血壓、吸菸、HDL 偏低、LDL 偏高等）與對應目標<br/><small>⚠ 本結果僅供風險參考，不能取代醫師診斷</small></p>
+      <p class="r-txt">建議盡快安排門診心血管評估；列出需注意項目（高血壓、LDL 偏高、體重過重）與吸菸等生活習慣<br/><small>⚠ 本結果僅供風險參考，不能取代醫師診斷</small></p>
     </div>
   </div>
 </div>
 
 <!--
 實際用起來是這樣。以一位 63 歲、吸菸、血壓偏高的男性為例，系統算出的機率是 41.7%。
-【點】他有五項風險因子，高風險門檻從 50% 降到 28%，所以判為高風險。
+【點】系統會依風險因子調整分級門檻，每多一項就往下調一點；他有年齡、男性、吸菸、BMI、血壓五項，高風險門檻從 50% 降到 28%，所以判為高風險。
 【點】系統同時告訴他：同等級的人十年內約 38% 真的發病；
 【點】推高他風險的主要是年齡、性別和血壓；
 【點】再列出健檢異常項目與建議，最後提醒這只是風險參考。
@@ -208,7 +211,7 @@ class: cover
 </div>
 
 <!--
-操作紀錄怎麼藏進密文？加密後的資料是一長串字母。【點】我們約定 A 代表 0、B 代表 1，把紀錄依序寫在 A 的位置上，原本的 B 先做記號。
+操作紀錄怎麼藏進密文？加密後的資料是一長串字母。【點】我們約定 A 代表 0、B 代表 1，把紀錄依序寫在 A 的位置上，原本就是 B 的位置先標記起來，取出時才分得清楚。
 【點】取出時照約定反著做，密文就一字不差地還原。
 【點】藏進去的是誰、在哪台設備、什麼時候操作的，而且密文搬到新檔案也取得出來。
 -->
@@ -238,7 +241,7 @@ class: cover
 
 ---
 
-# 只能追蹤 76 人時，系統挑出的病人多一倍以上
+# 追蹤 76 人時，系統挑到的日後發病者是隨機的兩倍
 
 <div class="pick">
   <div class="pick-row">
@@ -256,14 +259,14 @@ class: cover
 
 <div v-click class="compare">
   <div><span>本系統 AUC</span><b>0.740</b></div>
-  <div><span>臨床 Framingham 風險公式</span><b>0.731</b></div>
-  <p>同一批 748 人比較，差異不顯著。發病者只佔 17.7%，另看 <span style="white-space:nowrap">PR-AUC：0.378</span>，約為隨機的 2.1 倍</p>
+  <div><span>臨床 Framingham 公式（D'Agostino 2008）</span><b>0.731</b></div>
+  <p>748 人共同子集上與臨床公式同一水準，同樣挑 74 人公式挑到 28 位。發病者約 18%，<span style="white-space:nowrap">PR-AUC 0.378</span>，約為隨機的 2.1 倍</p>
 </div>
 
 <!--
 大家一定會問：準不準？
-如果醫院只能追蹤 76 個人，隨機挑只會挑到 13 位未來會發病的人；【點】用我們的系統挑風險最高的 76 人，可以挑到 31 位，是兩倍以上。
-【點】在同一批資料上，我們的模型跟醫生實際在用的 Framingham 風險公式同一個水準；因為發病的人只佔不到兩成，我們也看了專門針對少數陽性的 PR-AUC，是隨機挑選的兩倍多。
+如果醫院只能追蹤 76 個人，隨機挑只會挑到 13 位日後會發病的人；【點】用我們的系統挑風險最高的 76 人，可以挑到 31 位，是隨機的兩倍以上。
+【點】和臨床公式比是同一個水準：在兩者都能算的 748 人上，AUC 0.740 對 0.731，同樣挑最高的一成，公式挑到 28 位。因為發病者只佔約 18%，我們另外看 PR-AUC，是隨機的 2.1 倍。
 -->
 
 ---
@@ -277,12 +280,12 @@ class: cover
     <tr v-click><td>稽核紀錄還原</td><td><b>100%</b>　SHA-256 完全一致</td><td>100%</td><td class="stamp">✓</td></tr>
     <tr v-click><td>加密計算與明文的平均誤差</td><td><b>8.07 × 10⁻⁷</b></td><td>&lt; 10⁻⁴</td><td class="stamp">✓</td></tr>
     <tr v-click><td>單筆推論時間</td><td><b>30.42 ms</b>　批次 2,048 筆 104.61 ms</td><td>≤ 2 秒</td><td class="stamp">✓</td></tr>
-    <tr v-click><td>加密前後 AUC</td><td><b>0.7371 → 0.7369</b></td><td>≥ 0.70</td><td class="stamp">✓</td></tr>
-    <tr v-click><td>系統測試（58 案）</td><td><b>51 通過　0 失敗</b>　7 案為未來工作或需 Windows</td><td>無失敗</td><td class="stamp">✓</td></tr>
+    <tr v-click><td>加密前後 AUC</td><td><b>0.7371 → 0.7369</b>　761 人測試集</td><td>≥ 0.70</td><td class="stamp">✓</td></tr>
+    <tr v-click><td>系統測試（58 案）</td><td><b>51 通過　0 失敗</b>　7 案未執行*</td><td>無失敗</td><td class="stamp">✓</td></tr>
   </tbody>
 </table>
 
-<p class="lab-foot">依 SRS 與 STP 執行；同儕審查 22 項意見已全部處理，測試發現的 7 個缺陷皆已修正</p>
+<p class="lab-foot">* 規劃中功能或需 Windows 環境。依 SRS 與 STP 執行；同儕審查 22 項意見已全部處理，測試發現的 7 個缺陷皆已修正</p>
 
 <!--
 驗證結果整理在這張表（【點】六下，一列一列出現）：竄改全部攔截、稽核紀錄百分之百還原；加密計算跟直接計算的誤差平均不到百萬分之一，加密前後 AUC 幾乎不變；不含產生金鑰的話，一筆加密推論只要 30 毫秒。
@@ -291,29 +294,16 @@ class: cover
 
 ---
 
-# 限制與未來工作
+# 限制與下一步
 
-<div class="two">
-  <div>
-    <h3>目前的限制</h3>
-    <ul>
-      <li>醫院端與雲端在同一台電腦模擬</li>
-      <li>驗證碼不涵蓋檔頭，也沒有防重放機制</li>
-      <li>模型以美國資料訓練，台灣族群待驗證</li>
-    </ul>
-  </div>
-  <div v-click>
-    <h3>接下來</h3>
-    <ul>
-      <li>加上時間戳記或 nonce，防止舊封包被重送</li>
-      <li>醫院端與雲端分開部署，多台同時連線</li>
-      <li>以台灣健檢資料重新訓練與驗證</li>
-    </ul>
-  </div>
+<div class="lim">
+  <div class="lim-row"><span>醫院端與雲端在同一台電腦模擬</span><i>→</i><b>分開部署，多台同時連線</b></div>
+  <div class="lim-row"><span>沒有防重放；HMAC 金鑰只放在醫院端</span><i>→</i><b>加上時間戳記或 nonce</b></div>
+  <div class="lim-row"><span>美國 Framingham 資料、相對分級</span><i>→</i><b>以台灣資料重新驗證，對齊國健署／ACC/AHA 風險分類</b></div>
 </div>
 
 <!--
-限制是目前在同一台電腦模擬、沒有防重放，模型也還沒用台灣資料驗證；【點】這三點就是接下來的工作。
+限制有三點，每一點都對應下一步：目前在同一台電腦模擬，之後分開部署；還沒有防重放，會加上時間戳記；模型用美國資料、分級是相對分級，之後用台灣資料重新驗證並對齊臨床風險分類。
 -->
 
 ---
@@ -328,11 +318,16 @@ class: closing
 
 <div class="closing-body">
   <h1>看不到、被改得出來、查得到</h1>
-  <p>三層保護放進同一套系統，預測能力與臨床公式同一水準</p>
+  <div class="contrib">
+    <div><b>雲端看不到</b><em>0.7371 → 0.7369</em><span>密文推論 AUC 幾乎不變，平均誤差 8×10⁻⁷</span></div>
+    <div><b>被改得出來</b><em>2,000 / 2,000</em><span>單字元竄改全部攔下</span></div>
+    <div><b>查得到是誰</b><em>100%</em><span>稽核紀錄藏在密文裡，取出完全還原，換檔案也帶得走</span></div>
+  </div>
+  <p>預測能力與 Framingham 臨床公式同一水準（0.740 對 0.731）；論文發表於 TAAI 2026</p>
   <p class="thanks">謝謝聆聽，歡迎提問</p>
 </div>
 </div>
 
 <!--
-總結來說，我們把看不到、被改得出來、查得到三層保護放進同一套系統，而且預測能力跟臨床公式同一個水準。謝謝大家，歡迎提問。
+總結我們的三個貢獻：第一，雲端看不到，加密前後 AUC 幾乎不變；第二，被改得出來，2,000 次竄改全部攔下；第三，查得到是誰，稽核紀錄藏在密文裡、取出完全還原。預測能力也和臨床公式同一水準，論文發表於 TAAI 2026。謝謝大家，歡迎提問。
 -->
