@@ -18,7 +18,7 @@ class: cover
   <div class="cv-meta"><span>國立高雄師範大學　軟體工程與管理學系　專題發表</span></div>
   <h1>全同態加密心臟病風險預測系統</h1>
   <p class="sub">資料全程維持加密，雲端也能算出心臟病風險</p>
-  <p class="who">沈奕昕、葉采瑩、戴婕伊　｜　指導教授　李哲瑋 副教授</p>
+  <p class="who">沈奕昕、葉采瑩、戴婕伊　｜　指導教授　李哲瑋</p>
 </div>
 <div class="cv-band">
   <div class="cv-plain">
@@ -332,7 +332,7 @@ class: closing
 </svg>
 
 <div class="closing-body">
-  <h1>機密性、完整性、可追溯性</h1>
+  <h1>看不到、偵測得到、查得到</h1>
   <div class="contrib">
     <div><b>雲端無法讀取</b><em>0.7371 → 0.7369</em><span>密文推論 AUC 幾乎不變，平均誤差 8×10⁻⁷</span></div>
     <div><b>可偵測竄改</b><em>2,000 / 2,000</em><span>單字元竄改全部攔下</span></div>
@@ -355,7 +355,7 @@ class: qa
   <svg class="qa-ecg" viewBox="0 0 1024 120" preserveAspectRatio="none"><polyline points="0,70 300,70 320,70 332,56 344,70 366,70 376,82 390,14 406,100 418,70 448,70 470,56 492,70 1024,70" /></svg>
   <h1>Q &amp; A</h1>
   <p class="qa-title">全同態加密心臟病風險預測系統</p>
-  <p class="qa-who">沈奕昕、葉采瑩、戴婕伊　｜　指導教授　李哲瑋 副教授</p>
+  <p class="qa-who">沈奕昕、葉采瑩、戴婕伊　｜　指導教授　李哲瑋</p>
 </div>
 
 <!--
