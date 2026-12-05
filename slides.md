@@ -245,6 +245,18 @@ class: cover
 
 ---
 
+# 系統實際操作
+
+<DemoVideo src="/demo.mp4" poster="/demo-poster.jpg" :active="$slidev.nav.currentPage === 8" :print="$slidev.nav.isPrintMode" />
+
+<p class="demo-cap">單筆預測　→　批次加密　→　下載密文　→　解密與驗證　→　模擬竄改（約 70 秒）</p>
+
+<!--
+接下來用一分多鐘的影片，實際操作一次整個系統。（影片自動播放，播完再換下一頁）
+-->
+
+---
+
 # 能加密的簡單模型，預測能力與臨床公式相當
 
 <div class="pick">
@@ -256,7 +268,7 @@ class: cover
   <div v-click class="pick-row">
     <span class="who">系統挑風險最高的 76 人</span>
     <div class="dots lightup"><i v-for="n in 76" :key="n" :class="{ on: n <= 31 && $clicks >= 1 }" :style="{ transitionDelay: (n <= 31 ? n * 28 : 0) + 'ms' }"></i></div>
-    <b class="hi"><CountUp :to="31" suffix=" 位" :duration="900" :play="$slidev.nav.currentPage === 8 && $clicks >= 1" /></b>
+    <b class="hi"><CountUp :to="31" suffix=" 位" :duration="900" :play="$slidev.nav.currentPage === 9 && $clicks >= 1" /></b>
   </div>
   <p class="pick-note">每個點代表一人，紅點為十年內真的發病者（測試集 761 人）</p>
 </div>
@@ -325,7 +337,7 @@ class: cover
 class: closing
 ---
 
-<div :class="{ play: $slidev.nav.currentPage === 11 && !$slidev.nav.isPrintMode }" class="closing-wrap">
+<div :class="{ play: $slidev.nav.currentPage === 12 && !$slidev.nav.isPrintMode }" class="closing-wrap">
 <svg class="ecg small" viewBox="0 0 1024 120" preserveAspectRatio="none">
   <polyline class="trace base" points="0,70 300,70 320,70 332,56 344,70 366,70 376,82 390,14 406,100 418,70 448,70 470,56 492,70 1024,70" />
   <polyline class="trace pulse" pathLength="1000" points="0,70 300,70 320,70 332,56 344,70 366,70 376,82 390,14 406,100 418,70 448,70 470,56 492,70 1024,70" />
