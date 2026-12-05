@@ -327,7 +327,7 @@ class: cover
 
 <DemoVideo src="/demo.mp4" poster="/demo-poster.jpg" :active="$slidev.nav.currentPage === 11" :print="$slidev.nav.isPrintMode" />
 
-<p class="demo-cap">單筆預測　→　批次加密　→　下載密文　→　解密與驗證　→　模擬竄改（約 70 秒）</p>
+<p class="demo-cap">單筆預測　→　批次加密　→　下載密文　→　解密與驗證　→　模擬竄改</p>
 
 <!--
 最後用一分多鐘的影片，實際操作一次整個系統。（影片自動播放，播完再換下一頁）
