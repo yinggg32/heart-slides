@@ -245,35 +245,30 @@ class: cover
 
 ---
 
-# 能加密的簡單模型，預測能力與臨床公式相當
+# 能加密的簡單模型，抓到的病人是隨機的兩倍以上，與臨床公式相當
 
-<div class="pick">
+<div class="pick" style="gap: 1rem">
   <div class="pick-row">
-    <span class="who">隨機挑 76 人</span>
-    <div class="dots"><i v-for="n in 76" :key="n" :class="{ on: n <= 13 }"></i></div>
+    <span class="who">隨機挑 74 人</span>
+    <div class="dots"><i v-for="n in 74" :key="n" :class="{ on: n <= 13 }"></i></div>
     <b>13 位</b>
   </div>
   <div v-click class="pick-row">
-    <span class="who">系統挑風險最高的 76 人</span>
-    <div class="dots lightup"><i v-for="n in 76" :key="n" :class="{ on: n <= 31 && $clicks >= 1 }" :style="{ transitionDelay: (n <= 31 ? n * 28 : 0) + 'ms' }"></i></div>
-    <b class="hi"><CountUp :to="31" suffix=" 位" :duration="900" :play="$slidev.nav.currentPage === 8 && $clicks >= 1" /></b>
+    <span class="who">Framingham 公式挑最高的 74 人</span>
+    <div class="dots lightup"><i v-for="n in 74" :key="n" :class="{ on: n <= 28 && $clicks >= 1 }" :style="{ transitionDelay: (n <= 28 ? n * 28 : 0) + 'ms' }"></i></div>
+    <b><CountUp :to="28" suffix=" 位" :duration="900" :play="$slidev.nav.currentPage === 8 && $clicks >= 1" /></b>
   </div>
-  <p class="pick-note">每個點代表一人，紅點為十年內真的發病者（測試集 761 人）</p>
-</div>
-
-<div v-click class="compare">
-  <div><span>本系統 AUC（同一批 748 人）</span><b>0.740</b></div>
-  <div><span>臨床常用 Framingham 公式（D'Agostino 2008）</span><b>0.731</b></div>
-  <p>同樣挑風險最高的 74 人：本系統 30 位、公式 28 位。差異不顯著，屬同一水準</p>
+  <div v-click class="pick-row">
+    <span class="who">本系統（全程加密）挑最高的 74 人</span>
+    <div class="dots lightup"><i v-for="n in 74" :key="n" :class="{ on: n <= 30 && $clicks >= 2 }" :style="{ transitionDelay: (n <= 30 ? n * 28 : 0) + 'ms' }"></i></div>
+    <b class="hi"><CountUp :to="30" suffix=" 位" :duration="900" :play="$slidev.nav.currentPage === 8 && $clicks >= 2" /></b>
+  </div>
+  <p class="pick-note">每點代表一人，紅點為十年內真的發病者（兩者皆可計算的 748 人）</p>
 </div>
 
 <!--
-大家一定會問：準不準？
-我們用美國 Framingham 心臟研究的追蹤資料，裡面有每個人的健檢數值，以及十年內有沒有發生冠心病。測試的 761 人裡，大約 18% 後來發病。
-假設醫院人力只能追蹤一成，也就是 76 位。隨機挑，平均只會挑到 13 位日後發病的人。
-【點】用我們的系統先挑風險最高的 76 人，可以挑到 31 位，是隨機的兩倍以上。
-【點】那跟臨床常用的 Framingham 風險公式比呢？我們在兩邊都能算的 748 人上比較。比的指標叫 AUC：給一個會發病、一個不會發病的人，系統猜對誰比較危險的機率；亂猜是 0.5，越接近 1 越好。我們 0.740，公式 0.731；同樣挑最高的一成，我們挑到 30 位，公式 28 位。
-所以為了能加密而選的簡單模型，預測能力和臨床公式相當，而且推論時資料全程加密。
+那我們的系統準不準呢？我們拿美國 Framingham 心臟研究的資料來測。假設人力只夠追蹤一成，也就是 74 人：隨機挑，平均只會挑到 13 個日後發病的人；【點】用研究團隊發表的風險公式挑，挑到 28 個；【點】用我們的系統挑，挑到 30 個，是隨機的兩倍以上，和公式差不多。所以準確度和現有公式相當，適合排出優先追蹤的順序，不能單獨拿來診斷。
+AUC 本系統 0.740、Framingham 公式 0.731（748 人）。
 -->
 
 ---
