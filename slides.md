@@ -263,7 +263,7 @@ class: cover
     <div class="dots lightup"><i v-for="n in 74" :key="n" :class="{ on: n <= 30 && $clicks >= 2 }" :style="{ transitionDelay: (n <= 30 ? n * 28 : 0) + 'ms' }"></i></div>
     <b class="hi"><CountUp :to="30" suffix=" 位" :duration="900" :play="$slidev.nav.currentPage === 8 && $clicks >= 2" /></b>
   </div>
-  <p class="pick-note">每點代表一人，紅點為十年內真的發病者（兩者皆可計算的 748 人）</p>
+  <p class="pick-note">每點代表一人，紅點為十年內真的發病者（兩者皆可計算的 748 人）<span style="margin-left: 2rem">AUC：本系統 0.740、Framingham 公式 0.731</span></p>
 </div>
 
 <!--
