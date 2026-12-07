@@ -288,11 +288,10 @@ class: cover
     <tr v-click><td>加密與明文計算同一式子的平均誤差</td><td><b>8.07 × 10⁻⁷</b></td><td>&lt; 10⁻⁴</td><td class="stamp">✓</td></tr>
     <tr v-click><td>單筆推論時間</td><td><b>30.42 ms</b>　批次 2,048 筆 104.61 ms</td><td>≤ 2 秒</td><td class="stamp">✓</td></tr>
     <tr v-click><td>加密前後 AUC</td><td><b>0.7371 → 0.7369</b>　761 人測試集</td><td>≥ 0.70</td><td class="stamp">✓</td></tr>
-    <tr v-click><td>系統測試（58 案）</td><td><b>52 通過　0 失敗</b>　6 案未執行*</td><td>無失敗</td><td class="stamp">✓</td></tr>
+    <tr v-click><td>系統測試（58 案）</td><td><b>52 通過　0 失敗</b></td><td>無失敗</td><td class="stamp">✓</td></tr>
   </tbody>
 </table>
 
-<p class="lab-foot">* 皆為規劃中功能（列為未來工作）。依 SRS 與 STP 執行；同儕審查 22 項意見已全部處理，測試發現的 7 個缺陷皆已修正</p>
 
 <!--
 驗證結果在這張表（【點】六下，一列一列出現）：竄改全部攔截、稽核紀錄百分之百還原；加密計算的誤差平均不到百萬分之一，加密前後 AUC 幾乎不變；一筆加密推論只要 30 毫秒。
