@@ -448,3 +448,33 @@
 .pillar .tech { font-weight: 700 !important; font-size: 1.3rem !important; }
 .three .pillar h3 { font-size: 1.7rem !important; white-space: nowrap; }
 .pillar .tech { display: inline-block; padding: .1rem .35rem; margin-left: -.35rem; background: linear-gradient(transparent 45%, #FFE27A 45%, #FFE27A 92%, transparent 92%); }
+/* backup Q&A */
+.bq { display: flex; flex-direction: column; gap: 1.3rem; margin-top: 1.4rem; }
+.bq-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.bq-cmp > div { padding: 1rem 1.2rem; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); }
+.bq-cmp > div.fhe { border-color: var(--cipher); background: var(--cipher-pale); }
+.bq-cmp span { font-weight: 700; font-size: 1.3rem; color: var(--muted); }
+.bq-cmp .fhe span { color: var(--cipher); }
+.bq-cmp p { margin: .4rem 0 0; font-size: 1.3rem !important; line-height: 1.6; color: var(--ink-2); }
+.bq-row { display: flex; align-items: baseline; gap: .9rem; }
+.bq-row .tag { flex-shrink: 0; font-weight: 700; font-size: 1.05rem; color: #fff; background: var(--heart); border-radius: 4px; padding: .15rem .55rem; }
+.bq-row .tag.ok { background: var(--cipher); }
+.bq-row p { margin: 0; font-size: 1.25rem !important; line-height: 1.6; color: var(--ink-2); }
+.bq b, .bq2 b { color: var(--ink); }
+.bq2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.6rem; align-items: center; margin-top: 1.2rem; }
+.bq2-txt { display: flex; flex-direction: column; gap: .9rem; }
+.bq2-txt .tag { min-width: 5.2em; text-align: center; }
+.bq2-txt p { font-size: 1.05rem !important; }
+.bq2 code { display: block; margin: .15rem 0; background: transparent !important; padding: 0 !important; font-weight: 700; }
+.bq2 code { font-family: var(--mono); color: var(--cipher); background: none; font-size: .95em; }
+.sigfig { width: 100%; }
+.sigfig .band { fill: var(--cipher-pale); }
+.sigfig .ax { stroke: #B9C0C8; stroke-width: 1; }
+.sigfig .dash { stroke-dasharray: 4 4; }
+.sigfig .lb { font-size: 11px; fill: var(--muted); font-family: var(--sans, 'Noto Sans TC'); }
+.sigfig .band-t { fill: var(--cipher); font-weight: 700; }
+.sigfig .sig { fill: none; stroke: var(--ink); stroke-width: 3; }
+.sigfig .pol { fill: none; stroke: var(--heart); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.bq2-fig .leg { margin: .3rem 0 0; font-size: .9rem !important; color: var(--muted); text-align: center; }
+.bq2-fig .leg i { display: inline-block; width: 22px; height: 0; vertical-align: middle; margin-right: .3em; border-top: 3px solid var(--ink); }
+.bq2-fig .leg i.p { border-top: 3px dashed var(--heart); }
