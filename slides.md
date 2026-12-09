@@ -116,7 +116,7 @@ class: cover
     <div v-click="1" class="node lock">標準化後加密</div>
   </div>
   <div v-click="2" class="zone cloudz"><span class="zone-name">雲端</span>
-    <div class="node enc">密文計算<br/><small style="font-size: 1.15rem">羅吉斯迴歸<br/>+ 三階 sigmoid 近似</small></div>
+    <div class="node enc">密文計算<br/><small class="algo">羅吉斯迴歸<br/>+ 三階 sigmoid 近似</small></div>
     <div class="node enc dim">只有公開金鑰<br/><small>打不開資料</small></div>
   </div>
   <div class="zone hosp" :class="{ wait: $clicks < 3 && !$slidev.nav.isPrintMode }"><span class="zone-name">醫院端</span>
