@@ -206,7 +206,7 @@ class: cover
 
 <div class="rdh">
   <div class="rdh-row"><span class="lbl">加密後的資料</span><code class="chars"><i>q</i><i class="a">A</i><i>z</i><i class="b">B</i><i>k</i><i class="a">A</i><i>r</i><i class="a">A</i><i>7</i><i class="a">A</i><i>m</i></code></div>
-  <div v-click class="rdh-row"><span class="lbl">寫入紀錄 <span class="bits" :class="{ go: $clicks >= 1, static: $slidev.nav.isPrintMode }"><b style="--d: 1.4s">1</b><b style="--d: 2.4s">0</b><b style="--d: 3.4s">1</b><b style="--d: 4.4s">1</b></span></span><code class="chars embed" :class="{ go: $clicks >= 1, static: $slidev.nav.isPrintMode }"><i>q</i><i class="e w1" data-bit="1" style="--d: 1.4s"><s>A</s><u>B</u></i><i>z</i><i class="e mk" style="--d: 0.6s"><s>B</s><u>·</u></i><i>k</i><i class="e w0" data-bit="0" style="--d: 2.4s"><s>A</s><u>A</u></i><i>r</i><i class="e w1" data-bit="1" style="--d: 3.4s"><s>A</s><u>B</u></i><i>7</i><i class="e w1" data-bit="1" style="--d: 4.4s"><s>A</s><u>B</u></i><i>m</i></code></div>
+  <div v-click><RdhEmbed :play="$slidev.nav.currentPage === 6 && $clicks >= 1" :static="$slidev.nav.isPrintMode" /></div>
   <div v-click class="rdh-row"><span class="lbl">取出後還原</span><code class="chars flip" :class="{ go: $clicks >= 2 }"><i>q</i><i class="a">A</i><i>z</i><i class="b">B</i><i>k</i><i class="a">A</i><i>r</i><i class="a">A</i><i>7</i><i class="a">A</i><i>m</i></code><span class="ok">與原始密文完全相同</span></div>
 </div>
 
@@ -216,7 +216,7 @@ class: cover
 </div>
 
 <!--
-操作紀錄怎麼藏進密文？加密後的資料是一長串字母。【點】我們約定 A 代表 0、B 代表 1。先把原本就是 B 的位置做記號，取出時才分得清楚；接著把紀錄 1、0、1、1 一位一位寫進 A 的位置：1 就改成 B，0 就維持 A。
+操作紀錄怎麼藏進密文？加密後的資料是一長串字母。【點】我們約定 A 代表 0、B 代表 1。系統先找出原本就是 B 的位置，用紅色標記起來，取出時才分得清楚；接著把紀錄 1、0、1、1 一位一位放進 A 的位置：放進 1，A 就變成 B；放進 0，就維持 A。
 【點】取出時照約定反著做，密文一字不差地還原。
 【點】藏進去的是時間、醫院、裝置和操作人員。藏在密文裡，紀錄會跟著密文走，搬到新檔案也取得出來；放在檔頭就會遺失。
 -->
