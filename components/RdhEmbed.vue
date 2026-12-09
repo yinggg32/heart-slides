@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, reactive, watch, onBeforeUnmount, nextTick } from 'vue'
 
-const props = defineProps<{ play?: boolean; static?: boolean }>()
+const props = defineProps<{ play?: boolean; static?: boolean; finish?: boolean }>()
 const isStatic = typeof window !== 'undefined' && /print|export/.test(location.href)
 
 // original ciphertext; 't' = A slot that receives a bit, 'm' = B already there (gets marked)
@@ -46,8 +46,11 @@ function run() {
 }
 watch(() => props.play, (p) => {
   if (isStatic || props.static) { finalState(); return }
+  if (p && props.finish) { finalState(); return }
   if (p) nextTick(run); else reset()
 }, { immediate: true })
+// a later click (extract row) must never overlap: jump straight to the finished state
+watch(() => props.finish, (f) => { if (f) finalState() })
 onBeforeUnmount(clear)
 
 function letter(i: number) {

@@ -206,7 +206,7 @@ class: cover
 
 <div class="rdh">
   <div class="rdh-row"><span class="lbl">加密後的資料</span><code class="chars"><i>q</i><i class="a">A</i><i>z</i><i class="b">B</i><i>k</i><i class="a">A</i><i>r</i><i class="a">A</i><i>7</i><i class="a">A</i><i>m</i></code></div>
-  <div v-click><RdhEmbed :play="$slidev.nav.currentPage === 6 && $clicks >= 1" :static="$slidev.nav.isPrintMode" /></div>
+  <div v-click><RdhEmbed :play="$slidev.nav.currentPage === 6 && $clicks >= 1" :finish="$clicks >= 2" :static="$slidev.nav.isPrintMode" /></div>
   <div v-click><RdhRestore :play="$slidev.nav.currentPage === 6 && $clicks >= 2" :static="$slidev.nav.isPrintMode" /></div>
 </div>
 
