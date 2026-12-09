@@ -245,7 +245,7 @@ class: cover
 
 ---
 
-# 能加密的簡單模型，<span class="t-hl">預測能力與臨床公式相當</span>
+# <span class="t-hl">預測能力與臨床公式相當</span>
 
 <div class="pick" style="gap: 1rem">
   <div class="pick-row">
