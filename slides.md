@@ -206,7 +206,7 @@ class: cover
 
 <div class="rdh">
   <div class="rdh-row"><span class="lbl">加密後的資料</span><code class="chars"><i>q</i><i class="a">A</i><i>z</i><i class="b">B</i><i>k</i><i class="a">A</i><i>r</i><i class="a">A</i><i>7</i><i class="a">A</i><i>m</i></code></div>
-  <div v-click class="rdh-row"><span class="lbl">寫入紀錄 1 0 1 1</span><code class="chars flip" :class="{ go: $clicks >= 1 }"><i>q</i><i class="w1">B</i><i>z</i><i class="mk">·</i><i>k</i><i class="w0">A</i><i>r</i><i class="w1">B</i><i>7</i><i class="w1">B</i><i>m</i></code></div>
+  <div v-click class="rdh-row"><span class="lbl">寫入紀錄 1 0 1 1</span><code class="chars flip" :class="{ go: $clicks >= 1 }"><i>q</i><i class="w1" data-bit="1">B</i><i>z</i><i class="mk">·</i><i>k</i><i class="w0" data-bit="0">A</i><i>r</i><i class="w1" data-bit="1">B</i><i>7</i><i class="w1" data-bit="1">B</i><i>m</i></code></div>
   <div v-click class="rdh-row"><span class="lbl">取出後還原</span><code class="chars flip" :class="{ go: $clicks >= 2 }"><i>q</i><i class="a">A</i><i>z</i><i class="b">B</i><i>k</i><i class="a">A</i><i>r</i><i class="a">A</i><i>7</i><i class="a">A</i><i>m</i></code><span class="ok">與原始密文完全相同</span></div>
 </div>
 
