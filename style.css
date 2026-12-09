@@ -438,3 +438,19 @@
 .chars i[data-bit]::after { content: attr(data-bit); position: absolute; top: -1.25rem; right: 1px; font-size: .95rem; font-weight: 700; line-height: 1; color: var(--heart); font-family: var(--mono); }
 .t-hl { color: var(--heart); background: linear-gradient(transparent 62%, rgba(176, 34, 52, .14) 62%); padding: 0 .1em; }
 .node small.algo { font-size: 1.15rem; font-family: 'JetBrains Mono', 'Noto Serif CJK TC', 'Noto Serif TC', serif; font-weight: 700; color: #FFD98A; }
+/* RDH: embedding 1 0 1 1 one bit at a time */
+.rdh .lbl .bits { display: inline-flex; gap: .35em; margin-left: .2em; }
+.rdh .lbl .bits b { font-family: var(--mono); font-weight: 700; color: var(--muted); display: inline-block; transition: color .3s ease var(--d), transform .3s ease var(--d); }
+.rdh .lbl .bits.go b { color: var(--heart); transform: scale(1.25); }
+.chars.embed i.e { position: relative; display: grid; place-items: center; transition: background-color .35s ease var(--d), color .35s ease var(--d), border-color .35s ease var(--d); }
+.chars.embed i.e s, .chars.embed i.e u { grid-area: 1 / 1; text-decoration: none; transition: opacity .3s ease var(--d), transform .35s ease var(--d); }
+.chars.embed i.e u { opacity: 0; transform: translateY(-16px); }
+.chars.embed.go i.e s { opacity: 0; transform: scale(.4); }
+.chars.embed.go i.e u { opacity: 1; transform: none; }
+.chars.embed:not(.go) i.e.w1, .chars.embed:not(.go) i.e.w0 { background: #fff !important; color: var(--cipher) !important; border-color: var(--cipher) !important; }
+.chars.embed:not(.go) i.e.mk { background: var(--cipher-pale) !important; border-style: solid !important; border-color: var(--cipher) !important; color: var(--cipher) !important; }
+.chars.embed i.e[data-bit]::after { opacity: 0; transform: translateY(-14px); transition: opacity .3s ease var(--d), transform .3s ease var(--d); }
+.chars.embed.go i.e[data-bit]::after { opacity: 1; transform: none; }
+.chars.embed.go i.e { animation: rdh-pop .45s ease var(--d) 1 both; }
+@keyframes rdh-pop { 0% { transform: scale(1); } 45% { transform: scale(1.14); box-shadow: 0 0 0 4px rgba(163, 32, 44, .25); } 100% { transform: scale(1); box-shadow: none; } }
+.static, .static * , .static *::after { transition: none !important; animation: none !important; }
