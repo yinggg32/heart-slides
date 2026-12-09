@@ -445,3 +445,5 @@
 .outlook { margin-top: 1.2rem; display: flex; align-items: center; gap: 1rem; padding-left: 1rem; border-left: 3px solid var(--heart); }
 .outlook span { font-weight: 700; color: var(--heart); font-size: 1.1rem; flex-shrink: 0; }
 .outlook p { margin: 0; font-size: 1.05rem !important; color: var(--ink-2); }
+.pillar .tech { font-weight: 700 !important; font-size: 1.3rem !important; }
+.three .pillar h3 { font-size: 1.7rem !important; white-space: nowrap; }
