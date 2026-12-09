@@ -447,3 +447,4 @@
 .outlook p { margin: 0; font-size: 1.05rem !important; color: var(--ink-2); }
 .pillar .tech { font-weight: 700 !important; font-size: 1.3rem !important; }
 .three .pillar h3 { font-size: 1.7rem !important; white-space: nowrap; }
+.pillar .tech { display: inline-block; padding: .1rem .35rem; margin-left: -.35rem; background: linear-gradient(transparent 45%, #FFE27A 45%, #FFE27A 92%, transparent 92%); }
