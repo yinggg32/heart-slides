@@ -293,31 +293,36 @@ AUC 本系統 0.740、Framingham 公式 0.731（748 人）。
 我們依 SRS 與 STP 執行 58 個測試案例：執行的 52 個全部通過，包含在 Windows 11 補測的可攜性案例；另外 6 個是規劃中的功能，列為未來工作。
 -->
 
----
 
-# 未來展望
-
-<div class="lim" style="margin-top: 2.6rem; gap: 1.1rem">
-  <div class="lim-row"><span>醫院端和雲端，現在在同一台電腦上模擬<small>還沒在真正分開的電腦上測過</small></span><i>→</i><b>分開部署到不同電腦<small>測試多家醫院同時連線</small></b></div>
-  <div v-click class="lim-row"><span>舊封包原封不動再送一次，系統照收（時間戳記目前只用於稽核）</span><i>→</i><b>收件時檢查時間戳記，過期或重複就拒收</b></div>
-  <div v-click class="lim-row"><span>用的是美國資料，缺好壞膽固醇（HDL、LDL）<small>高中低風險是照這群人裡的排名分，不是醫學標準</small></span><i>→</i><b>用台灣資料再驗證一次<small>分級對齊國健署與 ACC/AHA 的醫學標準</small></b></div>
-</div>
-
-<!--
-研究前提：雲端為半誠實（照規矩算但可能偷看），模型權重公開，加密保護病人資料與結果。
-最後談未來展望，有三件事要做。第一，現在醫院端和雲端是在同一台電腦上模擬，下一步要分開部署到不同電腦，測試多家醫院同時連線。【點】第二，時間戳記其實已經藏在密文裡，目前用在事後稽核追蹤；但收件時還不檢查時效，舊封包原封不動再送一次仍會被接受。重放不會洩漏資料、也改不了結果，但可能讓過期資料被當成新的，例如舊的高血壓紀錄蓋掉新的。下一步就是收件時也拿時間戳記來驗證，過期或重複就拒收。【點】第三，我們用的是美國資料，缺好壞膽固醇，高中低風險也只是照排名分；之後要用台灣資料再驗證，分級對齊國健署與 ACC/AHA 的醫學標準。
--->
 
 ---
 
 # 系統實際操作
 
-<DemoVideo src="/demo.mp4" poster="/demo-poster.jpg" :active="$slidev.nav.currentPage === 11" :print="$slidev.nav.isPrintMode" />
+<DemoVideo src="/demo.mp4" poster="/demo-poster.jpg" :active="$slidev.nav.currentPage === 10" :print="$slidev.nav.isPrintMode" />
 
 <p class="demo-cap">單筆預測　→　批次加密　→　下載密文　→　解密與驗證　→　模擬竄改</p>
 
 <!--
 最後用一分多鐘的影片，實際操作一次整個系統。（影片自動播放，播完再換下一頁）
+-->
+
+---
+
+# 結論與亮點
+
+<div class="hl3">
+  <div class="hl3-row"><i>1</i><div><b>不需暴露明文，也能正確運算</b><span>CKKS 全同態加密：雲端只看得到密文，加密前後 AUC 0.7371 → 0.7369</span></div></div>
+  <div v-click class="hl3-row"><i>2</i><div><b>邏輯斯迴歸結合 sigmoid 函數近似，預測罹病風險與臨床標準相當</b><span>同一批 748 人：AUC 0.740，Framingham 臨床公式 0.731</span></div></div>
+  <div v-click class="hl3-row"><i>3</i><div><b>導入 HMAC-SHA256 與稽核軌跡，確保資料完整性與可追溯性</b><span>2,000 次單字元竄改全部攔截；稽核紀錄取出後 100% 還原</span></div></div>
+</div>
+
+<div v-click class="outlook"><span>展望</span><p>用台灣健檢資料再驗證（含 HDL、LDL），分級對齊國健署與 ACC/AHA 的醫學標準</p></div>
+
+<!--
+研究前提：雲端為半誠實（照規矩算但可能偷看），模型權重公開，加密保護病人資料與結果。
+最後是我們的結論與亮點。第一，透過全同態加密，資料不需要解開成明文，雲端也能正確算出風險，加密前後 AUC 幾乎不變。【點】第二，我們用邏輯斯迴歸，搭配能在密文上計算的 sigmoid 近似，預測罹病風險的能力和臨床常用的 Framingham 公式相當。【點】第三，導入 HMAC-SHA256 驗證碼和藏在密文裡的稽核軌跡，資料被改過會被攔下，誰操作過也查得到。
+【點】展望部分，我們目前用的是美國資料，之後要用台灣的健檢資料再驗證，並把風險分級對齊國健署與 ACC/AHA 的醫學標準。
 -->
 
 ---

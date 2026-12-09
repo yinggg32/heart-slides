@@ -436,3 +436,12 @@
 .lim-row small { display: block; font-size: .92rem; font-weight: 400; color: var(--muted); margin-top: .2rem; line-height: 1.4; }
 .t-hl { color: var(--heart); background: linear-gradient(transparent 62%, rgba(176, 34, 52, .14) 62%); padding: 0 .1em; }
 .node small.algo { font-size: 1.15rem; font-family: 'JetBrains Mono', 'Noto Serif CJK TC', 'Noto Serif TC', serif; font-weight: 700; color: #FFD98A; }
+/* conclusion & highlights */
+.hl3 { display: flex; flex-direction: column; gap: .9rem; margin-top: 1.6rem; }
+.hl3-row { display: grid; grid-template-columns: 2.6rem 1fr; gap: 1rem; align-items: center; padding: .8rem 1.2rem; background: var(--surface); border: 1.5px solid var(--line); border-radius: 8px; }
+.hl3-row > i { font-style: normal; font-family: var(--mono); font-weight: 700; font-size: 1.5rem; color: #fff; background: var(--cipher); width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; }
+.hl3-row b { display: block; font-size: 1.2rem; color: var(--ink); line-height: 1.4; }
+.hl3-row span { display: block; font-size: .95rem; color: var(--muted); margin-top: .2rem; }
+.outlook { margin-top: 1.2rem; display: flex; align-items: center; gap: 1rem; padding-left: 1rem; border-left: 3px solid var(--heart); }
+.outlook span { font-weight: 700; color: var(--heart); font-size: 1.1rem; flex-shrink: 0; }
+.outlook p { margin: 0; font-size: 1.05rem !important; color: var(--ink-2); }
