@@ -245,7 +245,7 @@ class: cover
 
 ---
 
-# 能加密的簡單模型，抓到的病人是隨機的兩倍以上，與臨床公式相當
+# 能加密的簡單模型，<span class="t-hl">預測能力與臨床公式相當</span>
 
 <div class="pick" style="gap: 1rem">
   <div class="pick-row">
@@ -254,12 +254,12 @@ class: cover
     <b>13 位</b>
   </div>
   <div v-click class="pick-row">
-    <span class="who">Framingham 公式挑最高的 74 人</span>
+    <span class="who">Framingham 公式<br/>挑罹病風險最高的 74 人</span>
     <div class="dots lightup"><i v-for="n in 74" :key="n" :class="{ on: n <= 28 && $clicks >= 1 }" :style="{ transitionDelay: (n <= 28 ? n * 28 : 0) + 'ms' }"></i></div>
     <b><CountUp :to="28" suffix=" 位" :duration="900" :play="$slidev.nav.currentPage === 8 && $clicks >= 1" /></b>
   </div>
   <div v-click class="pick-row">
-    <span class="who">本系統（全程加密）挑最高的 74 人</span>
+    <span class="who">本系統（全程加密）<br/>挑罹病風險最高的 74 人</span>
     <div class="dots lightup"><i v-for="n in 74" :key="n" :class="{ on: n <= 30 && $clicks >= 2 }" :style="{ transitionDelay: (n <= 30 ? n * 28 : 0) + 'ms' }"></i></div>
     <b class="hi"><CountUp :to="30" suffix=" 位" :duration="900" :play="$slidev.nav.currentPage === 8 && $clicks >= 2" /></b>
   </div>

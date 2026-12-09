@@ -436,3 +436,4 @@
 .lim-row small { display: block; font-size: .92rem; font-weight: 400; color: var(--muted); margin-top: .2rem; line-height: 1.4; }
 .chars i[data-bit] { position: relative; }
 .chars i[data-bit]::after { content: attr(data-bit); position: absolute; top: -1.25rem; right: 1px; font-size: .95rem; font-weight: 700; line-height: 1; color: var(--heart); font-family: var(--mono); }
+.t-hl { color: var(--heart); background: linear-gradient(transparent 62%, rgba(176, 34, 52, .14) 62%); padding: 0 .1em; }
