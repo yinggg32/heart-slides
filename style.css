@@ -478,3 +478,11 @@
 .bq2-fig .leg { margin: .3rem 0 0; font-size: .9rem !important; color: var(--muted); text-align: center; }
 .bq2-fig .leg i { display: inline-block; width: 22px; height: 0; vertical-align: middle; margin-right: .3em; border-top: 3px solid var(--ink); }
 .bq2-fig .leg i.p { border-top: 3px dashed var(--heart); }
+
+/* backup Q3+ (one question per page) */
+.slidev-layout.bq-long > h1 { font-size: 1.85rem !important; white-space: nowrap; }
+.bq-n { gap: 1.25rem; margin-top: 1.2rem; }
+.bq-n .bq-row .tag { min-width: 6.4rem; font-size: 1.1rem !important; line-height: 1.5; flex-shrink: 0; text-align: center; background: var(--ink-2); }
+.bq-n .bq-row .tag.ok { background: var(--cipher); }
+.bq-n .bq-row p { font-size: 1.4rem !important; line-height: 1.55; }
+.bq-n code { font-family: var(--mono); color: var(--cipher); font-weight: 700; background: none !important; padding: 0 !important; font-size: .95em; }
