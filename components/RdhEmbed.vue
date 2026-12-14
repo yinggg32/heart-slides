@@ -29,7 +29,7 @@ function reset() { clear(); st.mark = false; st.scan = -1; st.done = Array(11).f
 function finalState() { clear(); st.mark = true; st.scan = -1; st.done = cells.map((_, i) => targets.includes(i)); st.tok = bits.map(() => 'gone') }
 function run() {
   reset(); measure()
-  const T = (ms: number, f: () => void) => timers.push(window.setTimeout(f, ms))
+  const T = (ms: number, f: () => void) => timers.push(window.setTimeout(f, ms / 2))  // 動畫速度 ×2
   // 1. scan for B that is already there and mark it with the highlighter
   T(300, () => { st.scan = 0 })
   T(650, () => { st.scan = 3 })
@@ -71,8 +71,8 @@ function tokStyle(i: number) {
   const dx = geo.cells[c] + geo.w / 2 - (g.x + g.w / 2)
   const base = { left: g.x + 'px', top: g.y + 'px', width: g.w + 'px', height: g.h + 'px' }
   const s = st.tok[i]
-  if (s === 'fly') return { ...base, opacity: 1, transform: `translate(${dx}px, ${geo.top - 34 - g.y - g.h / 2}px) scale(2.2)`, transition: 'transform .7s cubic-bezier(.45,.05,.3,1)' }
-  if (s === 'drop') return { ...base, opacity: 0, transform: `translate(${dx}px, ${geo.top + geo.h / 2 - g.y - g.h / 2}px) scale(.5)`, transition: 'transform .35s ease-in, opacity .35s ease-in' }
+  if (s === 'fly') return { ...base, opacity: 1, transform: `translate(${dx}px, ${geo.top - 34 - g.y - g.h / 2}px) scale(2.2)`, transition: 'transform .35s cubic-bezier(.45,.05,.3,1)' }
+  if (s === 'drop') return { ...base, opacity: 0, transform: `translate(${dx}px, ${geo.top + geo.h / 2 - g.y - g.h / 2}px) scale(.5)`, transition: 'transform .18s ease-in, opacity .18s ease-in' }
   return { ...base, opacity: 0, transform: 'none', transition: 'none' }
 }
 const scanStyle = () => st.scan < 0 || !geo.cells.length
@@ -92,13 +92,13 @@ const scanStyle = () => st.scan < 0 || !geo.cells.length
 <style>
 .rdh-embed { position: relative; }
 .rdh-embed .ghosts { display: inline-flex; gap: .3em; margin-left: .25em; }
-.rdh-embed .ghosts b { font-family: var(--mono); font-weight: 700; color: var(--muted); transition: color .3s; }
+.rdh-embed .ghosts b { font-family: var(--mono); font-weight: 700; color: var(--muted); transition: color .15s; }
 .rdh-embed .ghosts b.live { color: var(--heart); }
-.rdh-embed .chars i { transition: background-color .3s, color .3s, border-color .3s; }
+.rdh-embed .chars i { transition: background-color .15s, color .15s, border-color .15s; }
 .rdh-embed .chars i.slot { border: 2px dashed var(--cipher) !important; }
 .rdh-embed .chars i.hl { background: linear-gradient(transparent 18%, rgba(214, 48, 64, .32) 18%, rgba(214, 48, 64, .32) 84%, transparent 84%) !important; border-color: var(--heart) !important; color: var(--heart) !important; }
-.rdh-embed .chars i.land { animation: rdh-land .45s ease-out; }
+.rdh-embed .chars i.land { animation: rdh-land .23s ease-out; }
 @keyframes rdh-land { 0% { transform: rotateY(90deg) scale(1.1); } 60% { transform: rotateY(0) scale(1.12); } 100% { transform: none; } }
-.rdh-embed .scan { position: absolute; border: 3px solid var(--heart); border-radius: 8px; pointer-events: none; transition: left .4s ease, top .4s ease, opacity .3s; }
+.rdh-embed .scan { position: absolute; border: 3px solid var(--heart); border-radius: 8px; pointer-events: none; transition: left .2s ease, top .2s ease, opacity .15s; }
 .rdh-embed .tok { position: absolute; display: grid; place-items: center; font-family: var(--mono); font-weight: 700; color: var(--heart); pointer-events: none; z-index: 2; }
 </style>

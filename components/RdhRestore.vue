@@ -29,7 +29,7 @@ function reset() { clear(); st.mark = true; st.scan = -1; st.back = Array(11).fi
 function finalState() { clear(); st.mark = false; st.scan = -1; st.back = cells.map((_, i) => targets.includes(i)); st.tok = bits.map(() => 'gone'); st.got = bits.map(() => true); st.ok = true }
 function run() {
   reset(); measure()
-  const T = (ms: number, f: () => void) => timers.push(window.setTimeout(f, ms))
+  const T = (ms: number, f: () => void) => timers.push(window.setTimeout(f, ms / 2))  // 動畫速度 ×2
   T(250, () => { st.scan = 0 })
   bits.forEach((_, i) => {
     const t0 = 700 + i * 1500, c = targets[i]
@@ -69,8 +69,8 @@ function tokStyle(i: number) {
   const base = { left: g.x + 'px', top: g.y + 'px', width: g.w + 'px', height: g.h + 'px' }
   const s = st.tok[i]
   if (s === 'hidden') return { ...base, opacity: 0, transform: `translate(${dx}px, ${geo.top + geo.h / 2 - g.y - g.h / 2}px) scale(.4)`, transition: 'none' }
-  if (s === 'out') return { ...base, opacity: 1, transform: `translate(${dx}px, ${geo.top - 34 - g.y - g.h / 2}px) scale(2.2)`, transition: 'transform .45s ease-out, opacity .2s' }
-  if (s === 'fly') return { ...base, opacity: 1, transform: 'none', transition: 'transform .65s cubic-bezier(.45,.05,.3,1)' }
+  if (s === 'out') return { ...base, opacity: 1, transform: `translate(${dx}px, ${geo.top - 34 - g.y - g.h / 2}px) scale(2.2)`, transition: 'transform .23s ease-out, opacity .1s' }
+  if (s === 'fly') return { ...base, opacity: 1, transform: 'none', transition: 'transform .33s cubic-bezier(.45,.05,.3,1)' }
   return { ...base, opacity: 0, transform: 'none', transition: 'none' }
 }
 const scanStyle = () => st.scan < 0 || !geo.cells.length
@@ -82,7 +82,7 @@ const scanStyle = () => st.scan < 0 || !geo.cells.length
   <div class="rdh-row rdh-embed rdh-restore">
     <span class="lbl">取出紀錄 <span class="ghosts"><b v-for="(b, i) in bits" :key="i" ref="slotEls" :class="{ got: st.got[i] }">{{ b }}</b></span></span>
     <code class="chars"><i v-for="(c, i) in cells" :key="i" ref="cellEls" :class="cellClass(i)">{{ letter(i) }}</i></code>
-    <span class="ok" :style="{ opacity: st.ok ? 1 : 0, transition: 'opacity .4s' }">取出 1011，密文還原後與原始密文完全相同</span>
+    <span class="ok" :style="{ opacity: st.ok ? 1 : 0, transition: 'opacity .2s' }">取出 1011，密文還原後與原始密文完全相同</span>
     <div class="scan" :style="scanStyle()"></div>
     <b v-for="(b, i) in bits" :key="'t' + i" class="tok" :style="tokStyle(i)">{{ b }}</b>
   </div>
