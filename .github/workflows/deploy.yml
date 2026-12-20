@@ -24,6 +24,7 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npx slidev build --base /${{ github.event.repository.name }}/
+      - run: npx slidev build final/slides.md --base /${{ github.event.repository.name }}/final/ --out ../dist/final
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

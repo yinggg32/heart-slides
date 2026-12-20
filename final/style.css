@@ -1,0 +1,84 @@
+:root {
+  --navy: #14213d;
+  --ink: #1f2a3d;
+  --muted: #667085;
+  --line: #d5dbe3;
+  --paper: #f7f9fb;
+  --mist: #eef2f6;
+  --teal: #0f6b70;
+  --teal-soft: #e1eff0;
+  --red: #b3261e;
+  --red-soft: #fbeaea;
+  --amber: #b26b00;
+}
+
+.slidev-layout {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
+  padding: 34px 52px 30px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.slidev-layout h1 {
+  font-family: 'Noto Serif TC', 'PMingLiU', serif;
+  font-weight: 700;
+  font-size: 27px;
+  line-height: 1.35;
+  color: var(--navy);
+  margin: 0 0 22px;
+  letter-spacing: 0.02em;
+}
+
+.slidev-layout h1 + p { opacity: 1; }
+
+.mono { font-family: 'JetBrains Mono', Consolas, monospace; }
+.serif { font-family: 'Noto Serif TC', serif; }
+.muted { color: var(--muted); }
+.teal { color: var(--teal); }
+.red { color: var(--red); }
+.navy { color: var(--navy); }
+.small { font-size: 12px; line-height: 1.5; }
+.tiny { font-size: 11px; line-height: 1.45; }
+.label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); }
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 3px;
+  line-height: 1.6;
+}
+.tag.ok { background: var(--teal-soft); color: var(--teal); }
+.tag.bad { background: var(--red-soft); color: var(--red); }
+.tag.na { background: var(--mist); color: var(--muted); }
+.tag.hi { background: var(--red); color: #fff; }
+.tag.mid { background: #f6e7cc; color: var(--amber); }
+.tag.lo { background: var(--mist); color: var(--muted); }
+
+table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.t th {
+  text-align: left; font-size: 11px; color: var(--muted); font-weight: 700;
+  border-bottom: 1.5px solid var(--navy); padding: 6px 8px;
+}
+table.t td { border-bottom: 1px solid var(--line); padding: 6px 8px; vertical-align: middle; background: transparent; }
+table.t tr:nth-child(odd) td { background: transparent; }
+
+.bar-bg { background: var(--mist); height: 14px; border-radius: 2px; position: relative; }
+.bar { height: 14px; border-radius: 2px; background: var(--teal); }
+
+.dark.slidev-layout { background: var(--navy); color: #e8edf4; }
+.dark h1 { color: #fff; }
+
+.footnote { position: absolute; left: 52px; right: 52px; bottom: 18px; font-size: 11px; color: var(--muted); }
+
+.arrow { color: var(--muted); font-size: 18px; }
