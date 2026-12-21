@@ -175,12 +175,12 @@ layout: none
   </div>
   <div class="flex gap-6 tiny muted text-center" style="padding:6px 10px 0">
     <div class="flex-1">第 1 輪 11/29<br>53 案，失敗 4</div>
-    <div class="flex-1">第 2～5 輪<br>修缺失、加同儕審查案例</div>
+    <div class="flex-1">第 2～5 輪<br>修缺失，新增 TC-F33～F37</div>
     <div class="flex-1">第 6 輪 12/03<br>58 案，52 通過、0 失敗</div>
   </div>
 </div>
 <div class="flex flex-col gap-3">
-  <div v-click="1" class="card" style="border-left:4px solid var(--red)"><b>第一輪就抓到 4 個缺失</b><div class="small muted">同儕審查又補 3 個新案例、多抓到 3 個 → 共 7 個，後面缺陷追蹤會講</div></div>
+  <div v-click="1" class="card" style="border-left:4px solid var(--red)"><b>第一輪就抓到 4 個缺失</b><div class="small muted">同儕審查又發現 3 個 → 共 7 個。新增 TC-F33～F35 驗證這 3 個，另補 TC-F36、F37</div></div>
   <div v-click="3" class="card"><b>6 案未執行</b><div class="small muted">數位簽章、主從分離是規劃中功能，誠實列出，不算進通過率</div></div>
   <div v-click="4" class="card" style="background:#fff8ec;border-color:#e3c58f"><b>12/18 回歸重跑</b><div class="small">50 通過、7 未執行、<b style="color:var(--amber)">1 未達標</b></div><div class="small muted">TC-P01 雲端 5.13 秒 &gt; 3 秒；同一案例在 MacBook 上 1.34 秒通過</div></div>
 </div>
@@ -189,7 +189,7 @@ layout: none
 <!--
 系統測試是照 STP 的 58 個案例，用 run_stp.py 自動跑，加上手動檢查清單。
 第一輪 53 案，通過率只有 87%。
-【點】我們第一輪就抓到 4 個缺失，後來同儕審查又加了 3 個新案例，多抓到 3 個，一共 7 個。
+【點】我們第一輪就抓到 4 個缺失，後來同儕審查又發現 3 個，一共 7 個。我們新增 TC-F33 到 F35 三個案例來驗證這 3 個缺失，另外又補了 F36、F37 兩案。
 【點】修完之後跑第二到第五輪，通過率一路往上。
 【點】第六輪是最終版：58 案，52 案通過、0 案失敗。剩下 6 案是數位簽章和主從分離，這是規劃中的功能，我們列為未執行，沒有算進通過率。
 【點】今天交報告前，我們又在雲端重跑一次全部 58 案當回歸測試，有一案沒達標：單筆含金鑰產生要 5 秒多，超過 3 秒。但同一個案例在組員的 MacBook 上是 1.34 秒。原因跟效能測試一樣，等一下一起講。
@@ -270,18 +270,18 @@ layout: none
 <div>
   <table class="t"><tbody>
     <tr><th>情境</th><th>虛擬使用者</th><th>模擬什麼</th><th>門檻（p95）</th></tr>
-    <tr><td><b>冒煙</b></td><td>1 人，連續 10 次</td><td>一個人的基準延遲</td><td class="mono">&lt; 3 秒</td></tr>
-    <tr><td><b>負載</b></td><td>3 人，1 分鐘</td><td>一家醫院 3 人同時用</td><td class="mono">&lt; 6 秒</td></tr>
-    <tr><td><b>壓力</b></td><td>1 → 5 → 10 人</td><td>逐步加壓，找惡化點</td><td class="mono">錯誤率 &lt; 5%</td></tr>
-    <tr><td><b>對照</b></td><td>20 人，30 秒</td><td>不含加密的狀態查詢</td><td class="mono">&lt; 200 ms</td></tr>
+    <tr><td><b>冒煙</b> <span class="tiny muted mono">T2</span></td><td>1 人，連續 10 次</td><td>一個人的基準延遲</td><td class="mono">≤ 3 秒</td></tr>
+    <tr><td><b>負載</b> <span class="tiny muted mono">T4</span></td><td>3 人，1 分鐘</td><td>一家醫院 3 人同時用</td><td class="mono">&lt; 6 秒</td></tr>
+    <tr><td><b>壓力</b> <span class="tiny muted mono">T5</span></td><td>1 → 5 → 10 人</td><td>逐步加壓，找惡化點</td><td class="mono">錯誤率 &lt; 5%</td></tr>
+    <tr><td><b>對照</b> <span class="tiny muted mono">C0</span></td><td>20 人，30 秒</td><td>不含加密的狀態查詢</td><td class="mono">&lt; 200 ms</td></tr>
   </tbody></table>
-  <div class="tiny muted" style="margin-top:8px">3 秒門檻來自 SRS NFR-P1；請求資料為 5 位示範病患輪流送出</div>
+  <div class="tiny muted" style="margin-top:8px">情境與門檻摘自《效能測試計畫》PTP-FHE-001 v1.1 的 T2、T4、T5、C0；3 秒門檻與 SRS NFR-P1 一致。請求資料為 5 位示範病患輪流送出</div>
 </div>
 </div>
 
 <!--
 接下來是效能。我們用 k6 產生虛擬使用者，對網頁版的預測 API 送請求。重點是，伺服器會在回應裡附上每個階段花了多久：產生金鑰、加密、推論、解密，這樣就能知道慢在哪裡。另外再拿不做加密的狀態查詢當對照組。
-情境有四個：一個人連續 10 次、一家醫院 3 個人同時用一分鐘、從 1 個人一路加到 10 個人的壓力測試，以及對照組。單筆的門檻是需求規格書寫的 3 秒。
+情境有四個：一個人連續 10 次、一家醫院 3 個人同時用一分鐘、從 1 個人一路加到 10 個人的壓力測試，以及對照組。單筆的門檻是需求規格書寫的 3 秒以內。這四個情境是從我們的效能測試計畫裡挑出這次實際執行的部分。
 -->
 
 ---
@@ -290,7 +290,7 @@ layout: none
 
 <table class="t" style="font-size:14px"><tbody>
   <tr><th>情境</th><th>請求數</th><th>平均回應</th><th>p95</th><th>吞吐量</th><th>錯誤率</th><th>門檻</th></tr>
-  <tr><td><b>冒煙</b></td><td class="mono">10</td><td class="mono">4.23 s</td><td class="mono red"><b>4.40 s</b></td><td class="mono">0.19／秒</td><td class="mono teal">0%</td><td><span class="tag bad">未達 &lt; 3 s</span></td></tr>
+  <tr><td><b>冒煙</b></td><td class="mono">10</td><td class="mono">4.23 s</td><td class="mono red"><b>4.40 s</b></td><td class="mono">0.19／秒</td><td class="mono teal">0%</td><td><span class="tag bad">未達 ≤ 3 s</span></td></tr>
   <tr><td><b>負載</b></td><td class="mono">15</td><td class="mono">12.72 s</td><td class="mono red"><b>13.20 s</b></td><td class="mono">0.22／秒</td><td class="mono teal">0%</td><td><span class="tag bad">未達 &lt; 6 s</span></td></tr>
   <tr><td><b>壓力</b></td><td class="mono">25</td><td class="mono">30.90 s</td><td class="mono">54.73 s</td><td class="mono">0.19／秒</td><td class="mono teal">0%</td><td><span class="tag ok">通過（錯誤率）</span></td></tr>
   <tr><td><b>對照</b></td><td class="mono">27,302</td><td class="mono">21.7 ms</td><td class="mono">25.0 ms</td><td class="mono"><b>909／秒</b></td><td class="mono teal">0%</td><td><span class="tag ok">通過</span></td></tr>
@@ -383,7 +383,7 @@ layout: none
 # 缺陷追蹤：7 個缺陷，從發現到關閉都留下紀錄
 
 <table class="t" style="font-size:13.5px"><tbody>
-  <tr><th>Issue</th><th>嚴重性</th><th>缺失</th><th>發現於</th><th>修正 commit</th><th>狀態</th></tr>
+  <tr><th>Issue</th><th>嚴重性</th><th>缺失</th><th>對應案例</th><th>修正 commit</th><th>狀態</th></tr>
   <tr><td class="mono">#2</td><td><span class="tag hi">高</span></td><td>機率剛好等於門檻時，浮點誤差判錯等級</td><td class="mono">TC-F16</td><td class="mono muted">224d832</td><td><span class="tag ok">已關閉</span></td></tr>
   <tr><td class="mono">#3</td><td><span class="tag mid">中</span></td><td>模擬竄改改到標籤，沒被 HMAC 攔下</td><td class="mono">TC-F20</td><td class="mono muted">224d832</td><td><span class="tag ok">已關閉</span></td></tr>
   <tr><td class="mono">#4</td><td><span class="tag hi">高</span></td><td>欄位代號錯誤時仍保存私鑰、輸出空封包</td><td class="mono">TC-F26</td><td class="mono muted">224d832</td><td><span class="tag ok">已關閉</span></td></tr>
@@ -394,13 +394,13 @@ layout: none
 </tbody></table>
 
 <div class="grid gap-4" style="grid-template-columns:1fr 1fr;margin-top:14px">
-  <div class="small muted">#2～#5：系統測試第一輪　｜　#6～#8：同儕審查新增案例<br>每個 Issue 註明嚴重性、對應需求與案例，留言連結修正 commit 後關閉。</div>
+  <div class="small muted">#2～#5：系統測試第一輪　｜　#6～#8：同儕審查發現<br>每個 Issue 註明嚴重性、對應需求與案例，留言連結修正 commit 後關閉。</div>
   <div v-click="1" class="card small" style="border-left:4px solid var(--red)">#6 例：sigmoid 是用多項式近似的，z 太極端時曲線會翻轉，<b>機率反而變小</b>。現在 |z| &gt; 4 直接顯示「低於 5%」或「高於 95%」。</div>
 </div>
 
 <!--
-所有找到的缺陷都開在 GitHub Issues，寫清楚嚴重性、對應哪條需求、哪個測試案例發現的，修好之後留言連結修正的 commit 再關閉。前 4 個是系統測試第一輪抓到的，後 3 個是同儕審查新增的案例抓到的。
-【點】舉一個最有意思的：第 6 號。因為密文上不能直接算 sigmoid，我們用多項式去近似它，但多項式在 z 很極端的時候會翻轉，風險很高的人機率反而變小。現在 z 的絕對值超過 4，就直接顯示「低於 5%」或「高於 95%」。這種錯，只看程式碼不容易發現，是靠邊界值測試抓到的。
+所有找到的缺陷都開在 GitHub Issues，寫清楚嚴重性、對應哪條需求和哪個測試案例，修好之後留言連結修正的 commit 再關閉。前 4 個是系統測試第一輪抓到的，後 3 個是同儕審查發現的，我們再補上 TC-F33 到 F35 來驗證。
+【點】舉一個最有意思的：第 6 號。因為密文上不能直接算 sigmoid，我們用多項式去近似它，但多項式在 z 很極端的時候會翻轉，風險很高的人機率反而變小。現在 z 的絕對值超過 4，就直接顯示「低於 5%」或「高於 95%」。這種錯在一般的數值範圍裡看不出來，要特別去想極端值才會發現。
 -->
 
 ---
